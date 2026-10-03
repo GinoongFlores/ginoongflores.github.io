@@ -437,37 +437,51 @@ const NAV = [
 				}
 			});
 
-			// wheel / touchpad — advance one slide, but let a tall slide scroll internally first
+			// can the active slide still scroll internally in dir (+1 down, -1 up)?
+			function canScroll(dir) {
+				const s = slides[index];
+				return dir > 0
+					? s.scrollTop + s.clientHeight < s.scrollHeight - 2
+					: s.scrollTop > 2;
+			}
+
+			// wheel / touchpad: a tall slide scrolls internally first; once at its edge,
+			// the wheel must go quiet briefly before it advances, so momentum from
+			// reading never flips the slide
+			let lastInner = 0;
 			track.addEventListener(
 				"wheel",
 				(e) => {
-					const slide = slides[index];
-					const overflowing = slide.scrollHeight - slide.clientHeight > 2;
-					if (overflowing && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-						const down =
-							e.deltaY > 0 &&
-							slide.scrollTop + slide.clientHeight < slide.scrollHeight - 2;
-						const up = e.deltaY < 0 && slide.scrollTop > 2;
-						if (down || up) return; // native internal scroll
+					const vertical = Math.abs(e.deltaY) > Math.abs(e.deltaX);
+					if (vertical && canScroll(Math.sign(e.deltaY))) {
+						lastInner = Date.now();
+						return; // native internal scroll
 					}
 					e.preventDefault();
+					if (Date.now() - lastInner < 400) {
+						lastInner = Date.now(); // still the same gesture, keep waiting
+						return;
+					}
 					if (locked) return;
-					const d =
-						Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+					const d = vertical ? e.deltaY : e.deltaX;
 					if (Math.abs(d) < 6) return;
 					nav(d > 0 ? 1 : -1);
 				},
 				{ passive: false },
 			);
 
-			// touch swipe (mobile) — dominant axis decides; down/right = next
+			// touch swipe (mobile): vertical swipes only advance when the slide was
+			// already at that edge before the gesture began, so reading to the bottom
+			// takes one swipe and moving on takes another
 			let sx = 0,
-				sy = 0;
+				sy = 0,
+				startCan = { 1: false, "-1": false };
 			track.addEventListener(
 				"touchstart",
 				(e) => {
 					sx = e.touches[0].clientX;
 					sy = e.touches[0].clientY;
+					startCan = { 1: canScroll(1), "-1": canScroll(-1) };
 				},
 				{ passive: true },
 			);
@@ -476,9 +490,14 @@ const NAV = [
 				(e) => {
 					const dx = e.changedTouches[0].clientX - sx;
 					const dy = e.changedTouches[0].clientY - sy;
-					if (Math.max(Math.abs(dx), Math.abs(dy)) < 45) return;
-					const d = Math.abs(dx) >= Math.abs(dy) ? -dx : -dy; // swipe left/up = next
-					nav(d > 0 ? 1 : -1);
+					if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+						nav(dx < 0 ? 1 : -1); // clear horizontal swipe, left = next
+						return;
+					}
+					if (Math.abs(dy) < 80 || Math.abs(dy) < 1.5 * Math.abs(dx)) return;
+					const dir = dy < 0 ? 1 : -1; // swipe up = next
+					if (startCan[dir]) return; // that swipe was reading, not navigating
+					nav(dir);
 				},
 				{ passive: true },
 			);
@@ -618,6 +637,7 @@ const NAV = [
 				position: relative;
 				width: 100vw;
 				height: 100vh;
+				height: 100dvh; /* mobile: exclude browser toolbars so the slide bottom is reachable */
 				overflow: hidden;
 			}
 			.track {
