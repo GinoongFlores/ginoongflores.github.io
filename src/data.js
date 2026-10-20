@@ -9,6 +9,13 @@ export const stack = [
 
 export const projects = [
 	{
+		title: "Evalics",
+		meta: "Custom software & automation website",
+		img: "/img/projects/evalics-website.png",
+		alt: "Evalics website",
+		link: "https://evalics.com/",
+	},
+	{
 		title: "GDSC STI CDO Website",
 		meta: "Community landing page · 2022",
 		img: "/img/projects/dscsticdo-website.png",
