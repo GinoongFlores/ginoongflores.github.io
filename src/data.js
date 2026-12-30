@@ -38,19 +38,19 @@ export const tools = [
 export const services = [
 	{
 		title: "Websites",
-		desc: "For small businesses. Visitors quickly see what you offer and how to contact you.",
+		desc: "A site for your small business that shows people what you offer and how to reach you.",
 	},
 	{
 		title: "Web apps",
-		desc: "For ideas that need more than pages, like accounts, listings or bookings. Web apps built full-stack.",
+		desc: "For ideas that need more than pages, like accounts, listings or bookings. I build the front end and the back end.",
 	},
 	{
 		title: "SEO cleanup",
-		desc: "For businesses with an existing site or blog. Search engines can read the right pages, and weak or inaccurate content gets fixed.",
+		desc: "If you already have a site or blog, I fix what stops search engines from reading it and correct weak or inaccurate pages.",
 	},
 	{
 		title: "Workflow automation",
-		desc: "For small teams repeating manual tasks. Built with n8n and AI so the routine work runs on its own.",
+		desc: "I use n8n and AI to run the tasks your team keeps doing by hand.",
 	},
 ];
 
@@ -60,8 +60,8 @@ export const work = {
 		label: "Case study · 2025 to now",
 		title: "Evalics website",
 		problem:
-			"An AI automation consultancy needed an English and German site and blog, then a cleanup of its technical SEO and inaccurate posts.",
-		role: "I led development in React and TypeScript, directing AI coding tools. I added release checks, fixed sitemap and indexing issues, and corrected published articles, working alongside the owner and other contributors.",
+			"Evalics is an agency that automates repetitive work and builds websites and apps. My first project there was the agency's own website, in English and German, with a blog meant to bring in readers from search.",
+		role: "I led development in React and TypeScript, directing AI coding tools and working alongside the owner. I worked on the SEO, fixed sitemap and indexing issues, added automatic checks before each release, and corrected blog posts when we spotted mistakes.",
 		link: { label: "Visit evalics.com", url: "https://evalics.com" },
 		img: "/img/projects/evalics-website.png",
 		alt: "Evalics website homepage",
@@ -73,7 +73,7 @@ export const work = {
 		{
 			label: "Concept · 2026",
 			title: "Aircon shop website",
-			desc: "A website idea for an aircon shop. A room size guide helps buyers choose a unit and writes their Messenger enquiry, next to a side-by-side brand comparison.",
+			desc: "A website idea for an aircon shop. Buyers enter their room size, compare brands side by side, and get a Messenger enquiry written for them.",
 			img: "/img/projects/aircon-room-size-guide.webp",
 			alt: "Room size guide that matches a room's floor area to an aircon size",
 			page: {
@@ -96,7 +96,7 @@ export const work = {
 		{
 			label: "Concept · 2026",
 			title: "Salon and spa website",
-			desc: "A website idea for a salon and spa. Pick a service, then see which branch and floor to ask. Built in a standard version and a scroll-animated one.",
+			desc: "A website idea for a salon and spa. Visitors pick a service and see which branch and floor to go to. Built with scroll animation.",
 			img: "/img/projects/salon-home.webp",
 			alt: "Dark salon homepage with a manicured hand and the headline One hand. Every look.",
 			page: {
@@ -168,11 +168,11 @@ export const proof = {
 // Optional: timeline, one sentence shown under the intro.
 export const buildProcess = {
 	intro:
-		"Websites, apps and automations all follow the same five steps. AI tools speed up each one, and I stay responsible for what ships.",
+		"I follow the same five steps for websites, apps and automations, and I use AI tools to speed up each one.",
 	steps: [
 		{
 			title: "Plan",
-			desc: "We start by brainstorming with AI: your business, your customers, and what the site or app has to do.",
+			desc: "We start with your business, your customers and what the site or app has to do, and brainstorm ideas with AI.",
 		},
 		{
 			title: "Design",
@@ -184,7 +184,7 @@ export const buildProcess = {
 		},
 		{
 			title: "Test",
-			desc: "It gets checked on phone and desktop before it goes live.",
+			desc: "I check it on phone and desktop before it goes live.",
 		},
 		{
 			title: "Improve",
