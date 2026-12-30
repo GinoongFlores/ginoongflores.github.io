@@ -37,3 +37,7 @@ bun.lock
 .agents/
 .lavish/
 skills-lock.json
+
+# Local design handoff
+docs/HANDOFF.md
+docs/design-reference.html
