@@ -117,6 +117,29 @@ export const work = {
 			},
 		},
 		{
+			label: "Concept · 2026",
+			title: "Restaurant website",
+			desc: "A website idea for a restaurant. Guests pick a dish to see where in the country it comes from, browse the full menu, and ask for a table.",
+			img: "/img/projects/restaurant-home.webp",
+			alt: "Restaurant homepage with the headline Home cooking, plated for sharing, next to a bowl of beef noodle soup on a dark wooden table",
+			page: {
+				shots: [
+					{
+						file: "restaurant-1",
+						size: [2000, 6451],
+						phoneSize: [780, 11054],
+						alt: "Top half of the page. A map of the Philippines in colored facets marks six places, with seven dishes to pick from and lechon from Cebu open. Below are the menu with fourteen regional dishes, the dining room, and how dinner goes in five steps.",
+					},
+					{
+						file: "restaurant-2",
+						size: [2000, 7082],
+						phoneSize: [780, 13062],
+						alt: "Bottom half of the page. What to expect on a visit, tables for families and groups, two kitchen stories, a form to ask for a table, common questions, a drawn street map, and a second branch outside town.",
+					},
+				],
+			},
+		},
+		{
 			label: "Own product · 2026",
 			title: "Runners Encounter",
 			desc: "Helps runners in the Philippines find running partners. I co-founded it and built it full-stack with Next.js, TypeScript, Tailwind CSS and Supabase. Contact details show only after the host accepts a runner.",
