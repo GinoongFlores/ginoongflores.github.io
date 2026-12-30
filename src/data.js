@@ -28,8 +28,6 @@ export const tools = [
 	"Astro",
 	"Tailwind CSS",
 	"Supabase",
-	"Flutter",
-	"React Native",
 	"Technical SEO",
 	"n8n automation",
 	"AI workflows",
@@ -43,8 +41,8 @@ export const services = [
 		desc: "For small businesses. Visitors quickly see what you offer and how to contact you.",
 	},
 	{
-		title: "Web and mobile apps",
-		desc: "For ideas that need more than pages, like accounts, listings or bookings. Web apps built full-stack, mobile apps with Flutter or React Native.",
+		title: "Web apps",
+		desc: "For ideas that need more than pages, like accounts, listings or bookings. Web apps built full-stack.",
 	},
 	{
 		title: "SEO cleanup",
