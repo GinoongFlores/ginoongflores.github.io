@@ -1,35 +1,20 @@
 ---
 import {
-	stack,
-	projects,
+	contact,
+	now,
+	tools,
+	services,
+	work,
+	proof,
+	buildProcess,
 	experience,
-	community,
-	// achievements, — restore with the Achievements slide below
-	gallery,
-	socials,
 } from "../data.js";
 
-// Writing section is off until there are posts to show. Restore this block and
-// the matching slide below when dev.to has articles.
-// let posts = [];
-// try {
-// 	const res = await fetch(
-// 		"https://dev.to/api/articles?username=ginoongflores&per_page=4",
-// 	);
-// 	if (res.ok) posts = await res.json();
-// } catch {
-// 	// offline build / API down — section just renders empty
-// }
-
-const NAV = [
-	{ label: "Stack", i: 1 },
-	{ label: "Projects", i: 2 },
-	{ label: "Experience", i: 3 },
-	// { label: "Achievements", i: 4 },
-	{ label: "Gallery", i: 4 },
-	// { label: "Writing", i: 5 },
-	{ label: "Contact", i: 5 },
-];
+const mailto = `mailto:${contact.email}`;
+const pad = (i) => String(i + 1).padStart(2, "0");
+// Tool names never break across the loop, so join them with hard spaces.
+const ticker = tools.map((t) => t.replaceAll(" ", "\u00a0")).join(" · ") + " ·";
+const { caseStudy, projects, automations } = work;
 ---
 
 <!doctype html>
@@ -37,55 +22,23 @@ const NAV = [
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Christian Paul Flores — Web Developer</title>
+		<title>Christian Paul Flores · Full-stack developer</title>
 		<meta
 			name="description"
-			content="Christian Paul Flores builds websites and web applications for clients, teaches IT in the academe, and builds developer communities as a GitHub Campus Expert. Based in Cagayan de Oro, Philippines."
+			content="I'm Christian, a full-stack developer in Cagayan de Oro, Philippines. I take care of websites, apps and SEO with AI-assisted development, and automate routine work with n8n."
 		/>
 		<meta
 			name="google-site-verification"
 			content="v7Prt_KT36XWR7u2SFvrCCLq312iF-Tgpz3AFHm1wzI"
 		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
 			rel="stylesheet"
 		/>
-
-		<!-- No JS: drop the deck and let every slide scroll normally -->
-		<noscript>
-			<style>
-				html,
-				body {
-					overflow: auto !important;
-					height: auto !important;
-				}
-				.deck,
-				.track {
-					position: static !important;
-					height: auto !important;
-					overflow: visible !important;
-				}
-				[data-slide] {
-					position: static !important;
-					opacity: 1 !important;
-					visibility: visible !important;
-					transform: none !important;
-					min-height: auto !important;
-				}
-				.progress {
-					display: none !important;
-				}
-			</style>
-		</noscript>
-
-		<!-- Set theme before paint to avoid a flash of the wrong mode -->
-		<script is:inline>
-			if (localStorage.getItem("theme") === "light")
-				document.documentElement.classList.add("light");
-		</script>
 
 		<!-- Microsoft Clarity -->
 		<script is:inline type="text/javascript">
@@ -105,854 +58,828 @@ const NAV = [
 	</head>
 
 	<body>
-		<!-- Slide progress -->
-		<div class="progress" id="progress"></div>
+		<header class="wrap site-head">
+			<a href="#top" class="display wordmark"
+				>ginoongflores<span class="sky">.</span></a
+			>
+			<nav aria-label="Main">
+				<a href="#services">Services</a>
+				<a href="#work">Work</a>
+				<a href="#process">Process</a>
+				<a href="#about">About</a>
+				<a href={mailto} class="nav-cta">Tell me about your project</a>
+			</nav>
+		</header>
 
-		<!-- Fixed nav -->
-		<nav>
-			<span class="brand" data-go="0">@ginoongflores</span>
-			<div class="nav-links">
-				{
-					NAV.map((n) => (
-						<span class="nav-link" data-go={n.i}>
-							{n.label}
-						</span>
-					))
-				}
-				<button
-					class="theme-toggle"
-					id="themeToggle"
-					type="button"
-					aria-label="Toggle color theme">☾</button
-				>
-			</div>
-		</nav>
-
-		<!-- Deck: a transform-driven slide track, no native scrolling -->
-		<div class="deck">
-			<div class="track" id="track">
-				<!-- 0: Intro -->
-				<section data-slide>
-					<div class="slide-inner intro">
-						<div class="intro-head">
-							<img
-								src="/img/profiles/dp.jpg"
-								alt="Christian Paul Flores"
-								class="avatar"
-							/>
-							<div>
-								<p class="meta">Cagayan de Oro, Philippines</p>
-								<p class="role">
-									Web Specialist&nbsp;|&nbsp;IT Instructor&nbsp;|&nbsp;Community
-									Leader
-								</p>
-							</div>
-						</div>
-						<h1 class="hero-title">
-							Christian ships quality web applications faster with AI-assisted
-							engineering.
-						</h1>
-						<p class="lead">
-							Web Specialist at Evalics, building fast, reliable websites and
-							web applications with modern web tools. I teach IT in the academe,
-							and spent years building developer communities as a GitHub Campus
-							Expert.
+		<main>
+			<section id="top" class="wrap hero">
+				<p class="in mono hero-label">
+					Christian Paul Flores · Full-stack developer · Cagayan de Oro,
+					Philippines
+				</p>
+				<h1 class="display">
+					<span class="in d1">Let me take</span>
+					<span class="in d2">your busywork<span class="sky">.</span></span>
+				</h1>
+				<div class="in d4 hero-foot">
+					<div class="hero-pitch">
+						<p class="hero-lead">
+							I'm Christian, a full-stack developer. I'll take care of your
+							websites, apps and SEO with AI-assisted development, and automate
+							the routine work with n8n.
 						</p>
-						<div class="cta-row">
-							<a href={`mailto:${socials.email}`} class="btn btn-solid"
-								>Get in touch</a
+						<div class="actions">
+							<a href={mailto} class="btn btn-primary"
+								>Tell me about your project</a
 							>
-							<a
-								href={socials.linkedin}
-								target="_blank"
-								rel="noopener"
-								class="btn btn-ghost">LinkedIn ↗</a
-							>
+							<a href="#work" class="btn btn-ghost">See the work</a>
 						</div>
-						<p class="hint">scroll to explore →</p>
 					</div>
-				</section>
+					<div class="now">
+						<img
+							src="/img/profiles/dp.jpg"
+							alt="Christian Paul Flores"
+							class="avatar"
+						/>
+						<div class="now-list">
+							<p class="mono now-label">
+								<span class="dot" aria-hidden="true"></span>Now
+							</p>
+							{now.map((line) => <p>{line}</p>)}
+						</div>
+					</div>
+				</div>
+			</section>
 
-				<!-- 1: Tech Stack -->
-				<section data-slide>
-					<div class="slide-inner">
-						<h2 class="section-label">01 — Tech stack</h2>
-						<div class="stack">
+			<div class="ticker-band">
+				<div class="mono ticker">
+					<p>{ticker}</p>
+					<p aria-hidden="true">{ticker}</p>
+				</div>
+			</div>
+
+			<section id="services" class="wrap section services">
+				<h2 class="display section-title reveal">What I can do for you</h2>
+				<div class="grid" style="--min: 240px">
+					{
+						services.map((s, i) => (
+							<div class="card filled service reveal">
+								<p class="mono label">{pad(i)}</p>
+								<h3 class="display">{s.title}</h3>
+								<p class="soft">{s.desc}</p>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<section id="work" class="wrap section">
+				<h2 class="display section-title reveal">Selected work</h2>
+
+				<div class="card case proj reveal">
+					<div class="case-text">
+						<p class="mono label">{caseStudy.label}</p>
+						<h3 class="display">{caseStudy.title}</h3>
+						<p class="soft">{caseStudy.problem}</p>
+						<p class="muted">{caseStudy.role}</p>
+						<div class="case-foot">
 							{
-								stack.map((g) => (
-									<div>
-										<h3 class="sub">{g.group}</h3>
-										<div class="tags">
-											{g.items.map((t) => (
-												<span class="tag">{t}</span>
-											))}
-										</div>
+								caseStudy.stat && (
+									<div class="stat">
+										<p class="display">{caseStudy.stat.value}</p>
+										<p>{caseStudy.stat.label}</p>
 									</div>
-								))
-							}
-						</div>
-					</div>
-				</section>
-
-				<!-- 2: Projects -->
-				<section data-slide>
-					<div class="slide-inner wide">
-						<h2 class="section-label">02 — Selected work</h2>
-						<div class="list">
-							{
-								projects.map((p, idx) => (
-									<a
-										class="project-row"
-										href={p.link}
-										target="_blank"
-										rel="noopener"
-									>
-										<span class="row-num">
-											{String(idx + 1).padStart(2, "0")}
-										</span>
-										<div>
-											<h3 class="row-title">{p.title}</h3>
-											<p class="row-meta">{p.meta}</p>
-										</div>
-										<img src={p.img} alt={p.alt} class="row-thumb" />
-										<span class="arrow">↗</span>
-									</a>
-								))
-							}
-						</div>
-					</div>
-				</section>
-
-				<!-- 3: Experience -->
-				<section data-slide>
-					<div class="slide-inner wide">
-						<h2 class="section-label">03 — Experience</h2>
-						<div class="list">
-							{
-								experience.map((e) => (
-									<div class="exp-row">
-										<div class="exp-period">
-											<span class="meta">{e.period}</span>
-											{e.now && <span class="now-badge">NOW</span>}
-										</div>
-										<div>
-											<h3 class="row-title big">{e.title}</h3>
-											<ul class="bullets">
-												{e.points.map((pt) => (
-													<li>{pt}</li>
-												))}
-											</ul>
-										</div>
-									</div>
-								))
-							}
-						</div>
-						<h3 class="section-label sub-label">Community</h3>
-						<div class="list">
-							{
-								community.map((c) => (
-									<div class="exp-row">
-										<div class="exp-period">
-											<span class="meta">{c.period}</span>
-											{c.now && <span class="now-badge">NOW</span>}
-										</div>
-										<div>
-											<h3 class="row-title big">{c.title}</h3>
-											<ul class="bullets">
-												{c.points.map((pt) => (
-													<li>{pt}</li>
-												))}
-											</ul>
-										</div>
-									</div>
-								))
-							}
-						</div>
-					</div>
-				</section>
-
-				{/* Achievements — hidden until the list is worth its own slide. */}
-				{/*
-				<section data-slide>
-					<div class="slide-inner wide">
-						<h2 class="section-label">04 — Achievements</h2>
-						<div class="list">
-							{
-								achievements.map((a, idx) => (
-									<div class="ach-row">
-										<span class="row-num">
-											{String(idx + 1).padStart(2, "0")}
-										</span>
-										<div>
-											<h3 class="row-title">{a.title}</h3>
-											<p class="row-meta">{a.desc}</p>
-										</div>
-									</div>
-								))
-							}
-						</div>
-					</div>
-				</section>
-				*/}
-
-				<!-- 4: Gallery -->
-				<section data-slide>
-					<div class="slide-inner wide">
-						<h2 class="section-label">04 — Gallery</h2>
-						<div class="gallery">
-							{gallery.map((g) => <img src={g.img} alt={g.alt} />)}
-						</div>
-					</div>
-				</section>
-
-				{/* Writing — off until dev.to has posts. Restore with the fetch above. */}
-				{/*
-				<section data-slide>
-					<div class="slide-inner wide">
-						<div class="writing-head">
-							<h2 class="section-label">06 — Writing</h2>
-							<a
-								href={socials.devto}
-								target="_blank"
-								rel="noopener"
-								class="inline-link">dev.to profile ↗</a
-							>
-						</div>
-						<div class="list">
-							{
-								posts.length === 0 && (
-									<p class="row-meta" style="padding:22px 0;">
-										Posts load from dev.to at build time — nothing published
-										yet.
-									</p>
 								)
 							}
-							{
-								posts.map((post) => (
-									<a
-										class="writing-row"
-										href={post.url}
-										target="_blank"
-										rel="noopener"
-									>
-										<div>
-											<h3 class="row-title">{post.title}</h3>
-											<p class="row-meta">{post.description}</p>
-										</div>
-										<span class="meta nowrap">
-											{post.reading_time_minutes} min read
-										</span>
+							<a href={caseStudy.link.url} class="link"
+								>{caseStudy.link.label}</a
+							>
+						</div>
+					</div>
+					<div class="case-shot">
+						<img src={caseStudy.img} alt={caseStudy.alt} loading="lazy" />
+					</div>
+				</div>
+
+				<div class="grid" style="--min: 320px">
+					{
+						projects.map((p) => (
+							<div class="card project proj reveal">
+								{p.img && (
+									<div class="project-shot">
+										<img src={p.img} alt={p.alt} loading="lazy" />
+									</div>
+								)}
+								<p class="mono pill">{p.label}</p>
+								<h3 class="display">{p.title}</h3>
+								<p class="muted small">{p.desc}</p>
+								{p.stat && (
+									<div class="stat">
+										<p class="display">{p.stat.value}</p>
+										<p>{p.stat.label}</p>
+									</div>
+								)}
+								{p.link && (
+									<a href={p.link.url} class="link">
+										{p.link.label}
 									</a>
-								))
-							}
-						</div>
-					</div>
-				</section>
+								)}
+							</div>
+						))
+					}
+				</div>
 
-				*/}
+				<div class="grid" style="--min: 440px">
+					{
+						automations.map((a) => (
+							<div class="card filled automation reveal">
+								<p class="mono label">{a.label}</p>
+								<h3>{a.title}</h3>
+								<p class="muted small">{a.desc}</p>
+							</div>
+						))
+					}
+				</div>
+			</section>
 
-				<!-- 5: Contact -->
-				<section data-slide>
-					<div class="slide-inner contact">
-						<h2 class="section-label">05 — Contact</h2>
-						<h2 class="contact-email">
-							<a href={`mailto:${socials.email}`}>{socials.email}</a>
-						</h2>
-						<div class="socials">
-							<a href={socials.github} target="_blank" rel="noopener">GitHub</a>
-							<a href={socials.linkedin} target="_blank" rel="noopener"
-								>LinkedIn</a
-							>
-							<a href={socials.instagram} target="_blank" rel="noopener"
-								>Instagram</a
-							>
-						</div>
-						<p class="copyright">© 2026 @ginoongflores · Cagayan de Oro, PH</p>
+			<section class="wrap section">
+				<div class="grid numbers reveal" style="--min: 240px">
+					{
+						proof.numbers.map((n) => (
+							<div>
+								<p class="display">{n.value}</p>
+								<p class="muted">{n.label}</p>
+							</div>
+						))
+					}
+				</div>
+				<div class="grid achievements" style="--min: 300px">
+					{
+						proof.achievements.map((a) => (
+							<div class="reveal">
+								<h3>{a.title}</h3>
+								<p class="muted small">{a.desc}</p>
+							</div>
+						))
+					}
+				</div>
+				{
+					proof.quote && (
+						<figure class="quote reveal">
+							<blockquote class="lead">{proof.quote.text}</blockquote>
+							<figcaption class="muted small">{proof.quote.name}</figcaption>
+						</figure>
+					)
+				}
+			</section>
+
+			<section id="process" class="wrap section">
+				<div class="process-head reveal">
+					<h2 class="display section-title">How I build</h2>
+					<p class="lead">{buildProcess.intro}</p>
+					{
+						buildProcess.timeline && (
+							<p class="muted">{buildProcess.timeline}</p>
+						)
+					}
+				</div>
+				<div class="grid steps" style="--min: 196px">
+					{
+						buildProcess.steps.map((s, i) => (
+							<div class="reveal">
+								<p class="mono label">{pad(i)}</p>
+								<h3>{s.title}</h3>
+								<p class="muted small">{s.desc}</p>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<section id="about" class="wrap about">
+				<div class="about-photo reveal">
+					<img
+						src="/img/community/gdsc-sticdo-speaker.jpg"
+						alt="Chris speaking on stage at a developer event"
+						loading="lazy"
+					/>
+				</div>
+				<div class="about-text">
+					<h2 class="display reveal">I also teach this</h2>
+					<p class="lead reveal">
+						I teach web development at Xavier University, so I'm used to
+						explaining technical things in a non-technical way. You deal with
+						one person for the site, the SEO and the automation. I use AI tools
+						for speed and review the result before anything is released.
+					</p>
+					<div class="roles reveal">
+						{
+							experience.map((r) => (
+								<div>
+									<p>{r.title}</p>
+									<p class="mono">{r.period}</p>
+								</div>
+							))
+						}
 					</div>
-				</section>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="wrap foot">
+				<div class="foot-cta reveal">
+					<p class="mono">Tell me about your project</p>
+					<a href={mailto} class="display foot-email">{contact.email}</a>
+				</div>
+				<div class="foot-meta">
+					<div class="foot-links">
+						{contact.links.map((l) => <a href={l.url}>{l.label}</a>)}
+					</div>
+					<p>© 2026 @ginoongflores · Cagayan de Oro, PH</p>
+				</div>
 			</div>
-		</div>
+		</footer>
 
-		<script>
-			const track = document.getElementById("track");
-			const slides = [...track.children];
-			const SLIDE_COUNT = slides.length;
-			const navLinks = [...document.querySelectorAll(".nav-link")];
-			const progress = document.getElementById("progress");
-			let index = 0;
-			let locked = false; // ignore input while a transition is running
-
-			function paint() {
-				slides.forEach((s, n) => s.classList.toggle("active", n === index));
-				navLinks.forEach((el) =>
-					el.classList.toggle("active", +el.dataset.go === index),
-				);
-				progress.style.transform = `scaleX(${(index + 1) / SLIDE_COUNT})`;
-			}
-
-			function go(i) {
-				const clamped = Math.max(0, Math.min(SLIDE_COUNT - 1, i));
-				if (clamped === index) return;
-				index = clamped;
-				slides[index].scrollTop = 0;
-				paint();
-			}
-
-			paint(); // show slide 0 on load
-
-			function nav(dir) {
-				if (locked) return;
-				locked = true;
-				go(index + dir);
-				setTimeout(() => (locked = false), 480); // matches CSS transition
-			}
-
-			// click nav / brand / dots — jump straight there
-			document.querySelectorAll("[data-go]").forEach((el) => {
-				el.addEventListener("click", () => go(+el.dataset.go));
-			});
-
-			// theme toggle + persistence
-			const toggle = document.getElementById("themeToggle");
-			function paintToggle() {
-				const light = document.documentElement.classList.contains("light");
-				toggle.textContent = light ? "☀" : "☾";
-			}
-			toggle.addEventListener("click", () => {
-				const light = document.documentElement.classList.toggle("light");
-				localStorage.setItem("theme", light ? "light" : "dark");
-				paintToggle();
-			});
-			paintToggle();
-
-			// keyboard
-			window.addEventListener("keydown", (e) => {
-				if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key)) {
-					e.preventDefault();
-					nav(1);
-				}
-				if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) {
-					e.preventDefault();
-					nav(-1);
-				}
-			});
-
-			// can the active slide still scroll internally in dir (+1 down, -1 up)?
-			function canScroll(dir) {
-				const s = slides[index];
-				return dir > 0
-					? s.scrollTop + s.clientHeight < s.scrollHeight - 2
-					: s.scrollTop > 2;
-			}
-
-			// wheel / touchpad: a tall slide scrolls internally first; once at its edge,
-			// the wheel must go quiet briefly before it advances, so momentum from
-			// reading never flips the slide
-			let lastInner = 0;
-			track.addEventListener(
-				"wheel",
-				(e) => {
-					const vertical = Math.abs(e.deltaY) > Math.abs(e.deltaX);
-					if (vertical && canScroll(Math.sign(e.deltaY))) {
-						lastInner = Date.now();
-						return; // native internal scroll
-					}
-					e.preventDefault();
-					if (Date.now() - lastInner < 400) {
-						lastInner = Date.now(); // still the same gesture, keep waiting
-						return;
-					}
-					if (locked) return;
-					const d = vertical ? e.deltaY : e.deltaX;
-					if (Math.abs(d) < 6) return;
-					nav(d > 0 ? 1 : -1);
-				},
-				{ passive: false },
-			);
-
-			// touch swipe (mobile): vertical swipes only advance when the slide was
-			// already at that edge before the gesture began, so reading to the bottom
-			// takes one swipe and moving on takes another
-			let sx = 0,
-				sy = 0,
-				startCan = { 1: false, "-1": false };
-			track.addEventListener(
-				"touchstart",
-				(e) => {
-					sx = e.touches[0].clientX;
-					sy = e.touches[0].clientY;
-					startCan = { 1: canScroll(1), "-1": canScroll(-1) };
-				},
-				{ passive: true },
-			);
-			track.addEventListener(
-				"touchend",
-				(e) => {
-					const dx = e.changedTouches[0].clientX - sx;
-					const dy = e.changedTouches[0].clientY - sy;
-					if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
-						nav(dx < 0 ? 1 : -1); // clear horizontal swipe, left = next
-						return;
-					}
-					if (Math.abs(dy) < 80 || Math.abs(dy) < 1.5 * Math.abs(dx)) return;
-					const dir = dy < 0 ? 1 : -1; // swipe up = next
-					if (startCan[dir]) return; // that swipe was reading, not navigating
-					nav(dir);
-				},
-				{ passive: true },
-			);
-		</script>
-
-		<style is:global>
+		<style>
 			:root {
-				--bg: #0a0a0a;
-				--surface: #141414;
-				--border: #232323;
-				--fg: #f2f2f2;
-				--muted: #8a8a8a;
-				--faint: #7a7a7a;
+				--ink: #0a1428;
+				--surface: #111e3a;
+				--line: #2a3757;
+				--signal: #2b59ff;
+				--sky: #8faeff;
+				--text: #ffffff;
+				--soft: #d5dceb;
+				--muted: #a3aec6;
+				--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 			}
-			:root.light {
-				--bg: #fafafa;
-				--surface: #ffffff;
-				--border: #e5e5e5;
-				--fg: #111111;
-				--muted: #6b6b6b;
-				--faint: #767676;
-			}
-			* {
-				box-sizing: border-box;
-			}
-			html,
+
+			/* Base */
 			body {
 				margin: 0;
-				height: 100%;
-				overflow: hidden;
-				font-family: "Instrument Sans", sans-serif;
-				background: var(--bg);
-				color: var(--fg);
-				scrollbar-width: none; /* Firefox */
+				background: var(--ink);
+				color: var(--text);
+				font-family: "Instrument Sans", system-ui, sans-serif;
+				font-size: 17px;
+				line-height: 1.55;
+				/* clip, not hidden: hidden makes a scroll container and stops view() */
+				overflow-x: clip;
 			}
-			::-webkit-scrollbar {
-				width: 0;
-				height: 0;
-			} /* Chrome/Safari */
+			h1,
+			h2,
+			h3,
+			p,
+			figure,
+			blockquote {
+				margin: 0;
+			}
+			h3 {
+				font-weight: 600;
+			}
+			img {
+				display: block;
+				width: 100%;
+				object-fit: cover;
+			}
 			a {
 				color: inherit;
 				text-decoration: none;
 			}
-			.meta {
-				font-family: "IBM Plex Mono", monospace;
-				font-size: 12px;
-				letter-spacing: 0.1em;
-				text-transform: uppercase;
-				color: var(--faint);
-				margin: 0;
-			}
-			.nowrap {
-				white-space: nowrap;
-				flex-shrink: 0;
-			}
 
-			/* Keyboard focus */
-			a:focus-visible,
-			button:focus-visible,
-			[data-go]:focus-visible {
-				outline: 2px solid var(--fg);
-				outline-offset: 3px;
-				border-radius: 4px;
+			/* Shared type */
+			.display {
+				font-family: "Bricolage Grotesque", system-ui, sans-serif;
+				font-weight: 800;
 			}
-
-			/* Slide progress line */
-			.progress {
-				position: fixed;
-				top: 0;
-				left: 0;
-				right: 0;
-				height: 2px;
-				z-index: 30;
-				background: var(--fg);
-				transform: scaleX(0);
-				transform-origin: left;
-				transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-			}
-
-			/* Nav */
-			nav {
-				position: fixed;
-				top: 0;
-				left: 0;
-				right: 0;
-				z-index: 20;
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-				padding: 24px 40px;
-				background: linear-gradient(var(--bg), transparent);
-			}
-			.brand {
-				font-size: 15px;
-				font-weight: 600;
-				cursor: pointer;
-			}
-			.nav-links {
-				display: flex;
-				align-items: center;
-				gap: 24px;
-			}
-			.nav-link {
-				font-size: 13px;
-				font-weight: 600;
-				color: var(--faint);
-				cursor: pointer;
-				transition: color 0.2s;
-			}
-			.nav-link:hover {
-				color: var(--muted);
-			}
-			.nav-link.active {
-				color: var(--fg);
-			}
-			.theme-toggle {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: 28px;
-				height: 28px;
-				padding: 0;
-				font-size: 15px;
-				line-height: 1;
-				background: none;
-				border: 0;
-				color: var(--muted);
-				cursor: pointer;
-				transition: color 0.2s;
-			}
-			.theme-toggle:hover {
-				color: var(--fg);
-			}
-
-			/* Deck: slides are stacked in place; only the active one shows (fade + slide-in) */
-			.deck {
-				position: relative;
-				width: 100vw;
-				height: 100vh;
-				height: 100dvh; /* mobile: exclude browser toolbars so the slide bottom is reachable */
-				overflow: hidden;
-			}
-			.track {
-				position: absolute;
-				inset: 0;
-			}
-			[data-slide] {
-				position: absolute;
-				inset: 0;
-				overflow-y: auto;
-				overflow-x: hidden;
-				display: flex;
-				align-items: safe center;
-				padding-top: 88px;
-				scrollbar-width: none;
-				opacity: 0;
-				visibility: hidden;
-				transform: translateX(36px);
-				transition:
-					opacity 0.45s ease,
-					transform 0.45s cubic-bezier(0.65, 0, 0.35, 1),
-					visibility 0s linear 0.45s;
-			}
-			[data-slide].active {
-				opacity: 1;
-				visibility: visible;
-				transform: none;
-				transition:
-					opacity 0.45s ease,
-					transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-			}
-			[data-slide]::-webkit-scrollbar {
-				width: 0;
-			}
-			.slide-inner {
-				max-width: 620px;
-				margin: 0 auto;
-				padding: 96px 40px;
-				width: 100%;
-			}
-			.slide-inner.wide {
-				max-width: 640px;
-			}
-			.section-label {
-				font-family: "IBM Plex Mono", monospace;
-				font-size: 12px;
-				letter-spacing: 0.12em;
-				text-transform: uppercase;
-				color: var(--faint);
-				margin: 0 0 24px 0;
-			}
-			/* Second heading inside a slide — needs air above it */
-			.sub-label {
-				margin-top: 56px;
-			}
-
-			/* Intro */
-			.intro-head {
-				display: flex;
-				align-items: center;
-				gap: 24px;
-				margin-bottom: 32px;
-			}
-			.avatar {
-				width: 80px;
-				height: 80px;
-				object-fit: cover;
-				border-radius: 999px;
-				display: block;
-			}
-			.role {
-				font-size: 15px;
-				font-weight: 500;
-				margin: 6px 0 0 0;
-			}
-			.hero-title {
-				font-size: 44px;
-				font-weight: 600;
+			h3.display {
+				font-weight: 700;
 				letter-spacing: -0.02em;
-				line-height: 1.15;
-				margin: 0;
+				line-height: 1.1;
+			}
+			.mono {
+				font-family: "IBM Plex Mono", monospace;
+			}
+			.sky {
+				color: var(--sky);
+			}
+			.soft {
+				color: var(--soft);
+			}
+			.muted {
+				color: var(--muted);
+			}
+			.small {
+				font-size: 16px;
+			}
+			.label {
+				font-size: 13px;
+				color: var(--sky);
 			}
 			.lead {
-				font-size: 17px;
-				color: var(--muted);
-				line-height: 1.7;
-				margin: 24px 0 0 0;
+				font-size: 19px;
+				color: var(--soft);
+				text-wrap: pretty;
 			}
-			.cta-row {
-				display: flex;
-				gap: 12px;
-				margin-top: 32px;
+			.section-title {
+				font-size: clamp(36px, 6vw, 80px);
+				letter-spacing: -0.04em;
+				line-height: 1;
 			}
-			.btn {
-				display: inline-flex;
-				align-items: center;
-				font-size: 14px;
-				padding: 10px 20px;
-				border-radius: 6px;
-				cursor: pointer;
-			}
-			.btn-solid {
-				background: var(--fg);
-				color: var(--bg);
+			.link {
+				color: var(--sky);
 				font-weight: 600;
+				padding: 12px 0;
 			}
-			.btn-ghost {
-				border: 1px solid var(--border);
-				color: var(--fg);
-				font-weight: 500;
-			}
-			.hint {
-				font-family: "IBM Plex Mono", monospace;
-				font-size: 12px;
-				color: var(--faint);
-				margin: 56px 0 0 0;
+			.link:hover {
+				color: var(--text);
 			}
 
-			/* Stack */
-			.stack {
+			/* Shared layout */
+			.wrap {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding-inline: clamp(20px, 5vw, 40px);
+			}
+			.section {
 				display: flex;
 				flex-direction: column;
-				gap: 32px;
+				gap: 40px;
+				padding-block: 88px 40px;
 			}
-			.sub {
-				font-size: 16px;
-				font-weight: 600;
-				margin: 0 0 14px 0;
+			.section.services {
+				padding-top: 104px;
 			}
-			.tags {
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(
+					auto-fit,
+					minmax(min(var(--min), 100%), 1fr)
+				);
+				gap: 20px;
+			}
+			.card {
+				border: 1px solid var(--line);
+				border-radius: 10px;
+				padding: 28px;
+				display: flex;
+				flex-direction: column;
+			}
+			.filled {
+				background: var(--surface);
+			}
+
+			/* Header */
+			.site-head {
+				padding-block: 22px;
 				display: flex;
 				flex-wrap: wrap;
-				gap: 8px;
-			}
-			.tag {
-				font-family: "IBM Plex Mono", monospace;
-				font-size: 12px;
-				border: 1px solid var(--border);
-				border-radius: 999px;
-				padding: 5px 14px;
-			}
-
-			/* Lists shared */
-			.list {
-				border-top: 1px solid var(--border);
-			}
-			.row-num {
-				font-family: "IBM Plex Mono", monospace;
-				font-size: 12px;
-				color: var(--faint);
-			}
-			.row-title {
-				font-size: 16px;
-				font-weight: 600;
-				margin: 0;
-			}
-			.row-title.big {
-				font-size: 17px;
-			}
-			.row-meta {
-				font-size: 13px;
-				color: var(--muted);
-				margin: 4px 0 0 0;
-			}
-			.arrow {
-				color: var(--faint);
-			}
-
-			/* Project rows */
-			.project-row {
-				display: grid;
-				grid-template-columns: 32px 1fr 140px 20px;
-				gap: 20px;
 				align-items: center;
-				padding: 20px 0;
-				border-bottom: 1px solid var(--border);
-				cursor: pointer;
+				justify-content: space-between;
+				gap: 16px 32px;
 			}
-			.row-thumb {
-				width: 140px;
-				border-radius: 6px;
-				border: 1px solid var(--border);
-				display: block;
+			.wordmark {
+				font-size: 22px;
+				letter-spacing: -0.02em;
+				/* 44px touch target without moving the layout */
+				padding-block: 5px;
+				margin-block: -5px;
+			}
+			nav {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 8px 28px;
+				font-size: 15px;
+				font-weight: 500;
+			}
+			nav a {
+				padding: 12px 0;
+			}
+			nav .nav-cta {
+				background: var(--text);
+				color: var(--ink);
+				padding: 12px 20px;
+				border-radius: 999px;
 			}
 
-			/* Experience */
-			.exp-row {
-				display: grid;
-				grid-template-columns: 130px 1fr;
-				gap: 20px;
-				padding: 26px 0;
-				border-bottom: 1px solid var(--border);
-			}
-			.exp-period {
+			/* Hero */
+			.hero {
+				padding-block: 72px 88px;
 				display: flex;
 				flex-direction: column;
-				align-items: flex-start;
-				gap: 8px;
+				gap: 56px;
 			}
-			.now-badge {
-				font-family: "IBM Plex Mono", monospace;
-				font-size: 10px;
-				font-weight: 500;
-				background: var(--fg);
-				color: var(--bg);
-				border-radius: 4px;
-				padding: 2px 8px;
-			}
-			.bullets {
-				font-size: 14px;
+			.hero-label {
+				font-size: 13px;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
 				color: var(--muted);
-				line-height: 1.7;
-				margin: 10px 0 0 0;
-				padding-left: 18px;
+			}
+			h1 {
+				font-size: clamp(44px, 10.4vw, 148px);
+				line-height: 0.96;
+				letter-spacing: -0.035em;
+				display: flex;
+				flex-direction: column;
+			}
+			.hero-foot {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 32px 56px;
+				padding-top: 32px;
+				border-top: 1px solid var(--line);
+			}
+			.hero-pitch {
+				flex: 1 1 420px;
+				min-width: 0;
+				max-width: 620px;
+				display: flex;
+				flex-direction: column;
+				gap: 24px;
+			}
+			.hero-lead {
+				font-size: 20px;
+				color: var(--soft);
+				text-wrap: pretty;
+			}
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+			}
+			.btn {
+				font-weight: 600;
+				border-radius: 999px;
+			}
+			.btn-primary {
+				background: var(--signal);
+				padding: 14px 26px;
+			}
+			.btn-ghost {
+				border: 1px solid var(--muted);
+				padding: 13px 26px;
+			}
+			.now {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+			}
+			.avatar {
+				width: 96px;
+				height: 96px;
+				border-radius: 50%;
+				filter: grayscale(1);
+			}
+			.now-list {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				font-size: 15px;
+				color: var(--muted);
+			}
+			.now-list .now-label {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 12px;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--sky);
+			}
+			.now-label + p {
+				font-weight: 600;
+				color: var(--text);
+			}
+			.dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: var(--sky);
 			}
 
-			/* Achievements */
-			.ach-row {
-				display: grid;
-				grid-template-columns: 32px 1fr;
-				gap: 20px;
-				padding: 22px 0;
-				border-bottom: 1px solid var(--border);
+			/* Ticker */
+			.ticker-band {
+				border-block: 1px solid var(--line);
+				overflow: hidden;
+				padding: 20px 0;
+			}
+			.ticker {
+				display: flex;
+				width: max-content;
+				font-size: 14px;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--soft);
+				white-space: nowrap;
+			}
+			.ticker p {
+				padding-right: 12px;
 			}
 
-			/* Gallery */
-			.gallery {
-				display: grid;
-				grid-template-columns: 1fr 1fr;
+			/* Services */
+			.service {
+				gap: 12px;
+			}
+			.service h3 {
+				font-size: 28px;
+			}
+
+			/* Work */
+			.case {
+				flex-flow: row wrap;
+				align-items: center;
+				gap: 32px 48px;
+				padding: clamp(20px, 3vw, 36px);
+			}
+			.case-text {
+				flex: 1 1 380px;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 18px;
+			}
+			.case h3 {
+				font-size: clamp(30px, 4vw, 52px);
+				letter-spacing: -0.03em;
+				line-height: 1.02;
+			}
+			.case-foot {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 16px 32px;
+				padding-top: 6px;
+			}
+			.case-shot {
+				flex: 1 1 420px;
+				min-width: 0;
+				overflow: hidden;
+				border-radius: 8px;
+				border: 1px solid var(--line);
+			}
+			.proj img {
+				aspect-ratio: 16 / 10;
+				object-position: top;
+				transition: transform 0.5s var(--ease);
+			}
+			.proj:hover img {
+				transform: scale(1.03);
+			}
+			.stat {
+				color: var(--muted);
+				font-size: 15px;
+			}
+			.stat .display {
+				color: var(--text);
+				font-size: 40px;
+				letter-spacing: -0.03em;
+				line-height: 1;
+			}
+			.project {
+				padding: 20px;
 				gap: 14px;
 			}
-			.gallery img {
-				width: 100%;
-				height: 190px;
-				object-fit: cover;
-				border-radius: 8px;
-				display: block;
+			.project-shot {
+				overflow: hidden;
+				border-radius: 6px;
 			}
-
-			/* Writing */
-			.writing-head {
-				display: flex;
-				justify-content: space-between;
-				align-items: baseline;
-			}
-			.inline-link {
+			.pill {
+				align-self: flex-start;
 				font-size: 12px;
-				color: var(--muted);
-				text-decoration: underline;
-				text-underline-offset: 4px;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--sky);
+				border: 1px solid var(--sky);
+				border-radius: 999px;
+				padding: 3px 10px;
 			}
-			.writing-row {
+			.project h3 {
+				font-size: 26px;
+			}
+			.project .link {
+				padding: 10px 0;
+				margin-top: auto;
+			}
+			.automation {
+				gap: 10px;
+			}
+			.automation h3 {
+				font-size: 21px;
+			}
+
+			/* Proof */
+			.numbers {
+				gap: 32px 40px;
+				padding: 40px 0;
+				border-block: 1px solid var(--line);
+			}
+			.numbers div {
 				display: flex;
-				justify-content: space-between;
-				align-items: baseline;
+				flex-direction: column;
+				gap: 6px;
+			}
+			.numbers .display {
+				font-size: clamp(48px, 6vw, 84px);
+				letter-spacing: -0.04em;
+				line-height: 1;
+			}
+			.achievements {
+				gap: 24px 40px;
+			}
+			.achievements div {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+			.achievements h3 {
+				font-size: 18px;
+			}
+			.quote {
+				max-width: 640px;
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			/* Process */
+			.process-head {
+				display: flex;
+				flex-direction: column;
 				gap: 20px;
-				padding: 22px 0;
-				border-bottom: 1px solid var(--border);
-				cursor: pointer;
 			}
-
-			/* Contact */
-			.slide-inner.contact {
-				text-align: center;
+			.process-head .lead {
+				max-width: 640px;
 			}
-			.contact-email {
-				font-size: 40px;
-				font-weight: 600;
-				letter-spacing: -0.02em;
-				margin: 0;
+			.steps {
+				gap: 32px 24px;
 			}
-			.socials {
+			.steps div {
+				border-top: 1px solid var(--line);
+				padding-top: 18px;
 				display: flex;
-				justify-content: center;
-				gap: 24px;
-				margin-top: 32px;
+				flex-direction: column;
+				gap: 8px;
 			}
-			.socials a {
-				font-size: 14px;
-				color: var(--muted);
+			.steps div:first-child {
+				border-top-color: var(--sky);
 			}
-			.socials a:hover {
-				color: var(--fg);
+			.steps h3 {
+				font-size: 20px;
 			}
-			.copyright {
+
+			/* About */
+			.about {
+				padding-block: 88px 104px;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 48px 64px;
+			}
+			.about-photo {
+				flex: 1 1 420px;
+				min-width: 0;
+				overflow: hidden;
+				border-radius: 10px;
+			}
+			.about-photo img {
+				aspect-ratio: 4 / 3;
+			}
+			.about-text {
+				flex: 1 1 440px;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 28px;
+			}
+			.about h2 {
+				font-size: clamp(32px, 4.6vw, 60px);
+				letter-spacing: -0.04em;
+				line-height: 1;
+			}
+			.roles div {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 2px 24px;
+				padding: 14px 0;
+				border-top: 1px solid var(--line);
+				font-weight: 600;
+			}
+			.roles div:last-child {
+				border-bottom: 1px solid var(--line);
+			}
+			.roles .mono {
 				font-size: 13px;
-				color: var(--faint);
-				margin: 56px 0 0 0;
+				font-weight: 400;
+				color: var(--muted);
+				padding-top: 4px;
 			}
 
+			/* Footer */
+			footer {
+				background: var(--signal);
+			}
+			.foot {
+				padding-block: 104px 40px;
+				display: flex;
+				flex-direction: column;
+				gap: 56px;
+			}
+			.foot-cta {
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+			}
+			.foot-cta .mono {
+				font-size: 14px;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+			}
+			.foot-email {
+				font-size: clamp(28px, 6.6vw, 92px);
+				letter-spacing: -0.04em;
+				line-height: 1;
+				overflow-wrap: anywhere;
+				/* 44px touch target on phones without moving the layout */
+				padding-block: 8px;
+				margin-block: -8px;
+			}
+			.foot-meta {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 8px 32px;
+				padding-top: 24px;
+				border-top: 1px solid var(--text);
+				font-size: 15px;
+			}
+			.foot-links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px 28px;
+			}
+			.foot-links a {
+				font-weight: 600;
+				padding: 12px 0;
+			}
+
+			/* Motion */
+			@keyframes rise {
+				from {
+					opacity: 0;
+					transform: translateY(32px);
+				}
+			}
+			@keyframes ticker {
+				to {
+					transform: translateX(-50%);
+				}
+			}
+			@keyframes pulse {
+				50% {
+					opacity: 0.35;
+				}
+			}
+			.in {
+				animation: rise 0.9s var(--ease) both;
+			}
+			.d1 {
+				animation-delay: 0.12s;
+			}
+			.d2 {
+				animation-delay: 0.24s;
+			}
+			.d4 {
+				animation-delay: 0.56s;
+			}
+			.ticker {
+				animation: ticker 40s linear infinite;
+			}
+			.dot {
+				animation: pulse 1.8s ease-in-out infinite;
+			}
+			@supports (animation-timeline: view()) {
+				.reveal {
+					/* longhands: the minifier folds view() into an invalid shorthand */
+					animation-name: rise;
+					animation-timing-function: linear;
+					animation-fill-mode: both;
+					animation-timeline: view();
+					animation-range: entry 0% entry 80%;
+				}
+			}
 			@media (prefers-reduced-motion: reduce) {
-				*,
-				[data-slide],
-				[data-slide].active,
-				.progress {
-					transition-duration: 0.01ms !important;
+				.in,
+				.reveal,
+				.ticker,
+				.dot {
+					animation: none;
 				}
-			}
-
-			@media (max-width: 720px) {
-				.nav-links {
-					display: none;
-				}
-				.slide-inner {
-					padding-left: 24px;
-					padding-right: 24px;
-				}
-				.hero-title {
-					font-size: 30px;
-				}
-				.project-row {
-					grid-template-columns: 24px 1fr 20px;
-				}
-				.row-thumb {
-					display: none;
+				.proj img {
+					transition: none;
 				}
 			}
 		</style>
