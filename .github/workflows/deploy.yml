@@ -39,6 +39,23 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
+      # The site lives at ginoongflores.com (Netlify). Not a Pages custom domain:
+      # that would also redirect the other project pages under github.io, which 404 there.
+      - name: Redirect the github.io homepage to ginoongflores.com
+        run: |
+          cat > dist/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>Christian Paul Flores</title>
+          <link rel="canonical" href="https://ginoongflores.com/">
+          <script>location.replace("https://ginoongflores.com/" + location.search + location.hash)</script>
+          <meta http-equiv="refresh" content="0; url=https://ginoongflores.com/">
+          </head>
+          <body><p>This site moved to <a href="https://ginoongflores.com/">ginoongflores.com</a>.</p></body>
+          </html>
+          EOF
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
