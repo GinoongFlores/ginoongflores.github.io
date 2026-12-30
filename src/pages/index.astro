@@ -1,4 +1,5 @@
 ---
+import Shot from "../components/Shot.astro";
 import {
 	contact,
 	now,
@@ -15,6 +16,9 @@ const pad = (i) => String(i + 1).padStart(2, "0");
 // Tool names never break across the loop, so join them with hard spaces.
 const ticker = tools.map((t) => t.replaceAll(" ", "\u00a0")).join(" · ") + " ·";
 const { caseStudy, projects, automations } = work;
+const concepts = projects.filter((p) => p.page);
+const slug = (p) => `page-${projects.indexOf(p)}`;
+const phone = "(max-width: 700px)"; // same breakpoint as the pop-up styles
 ---
 
 <!doctype html>
@@ -184,6 +188,17 @@ const { caseStudy, projects, automations } = work;
 										{p.link.label}
 									</a>
 								)}
+								{p.page && (
+									<button
+										type="button"
+										class="link open-page"
+										data-opens={slug(p)}
+										aria-haspopup="dialog"
+										aria-label={`View the page: ${p.title}`}
+									>
+										View the page
+									</button>
+								)}
 							</div>
 						))
 					}
@@ -300,6 +315,126 @@ const { caseStudy, projects, automations } = work;
 				</div>
 			</div>
 		</footer>
+
+		{
+			concepts.map((p) => (
+				<dialog
+					class="viewer"
+					id={slug(p)}
+					aria-labelledby={`${slug(p)}-title`}
+				>
+					<div class="viewer-frame">
+						<div class="viewer-bar">
+							<span class="viewer-dots" aria-hidden="true" />
+							<div class="viewer-name">
+								<h2 id={`${slug(p)}-title`}>{p.title}</h2>
+								<p class="mono pill">{p.label}</p>
+							</div>
+							<button type="button" class="viewer-close" aria-label="Close">
+								<svg
+									viewBox="0 0 20 20"
+									width="20"
+									height="20"
+									aria-hidden="true"
+								>
+									<path
+										d="M4 4l12 12M16 4L4 16"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+									/>
+								</svg>
+							</button>
+						</div>
+						<div
+							class="viewer-scroll"
+							tabindex="0"
+							role="region"
+							aria-label={`${p.title}, scrollable page`}
+							autofocus
+						>
+							{p.page.scenes && (
+								<div class="scenes">
+									<Shot {...p.page.scenes} />
+									<video
+										muted
+										loop
+										playsinline
+										preload="none"
+										aria-hidden="true"
+									>
+										<source
+											media={phone}
+											src={`/img/concepts/${p.page.scenes.file}-phone.mp4`}
+											type="video/mp4"
+										/>
+										<source
+											src={`/img/concepts/${p.page.scenes.file}.mp4`}
+											type="video/mp4"
+										/>
+									</video>
+									<button type="button" class="scenes-toggle">
+										Play recording
+									</button>
+								</div>
+							)}
+							{p.page.shots.map((s) => (
+								<Shot {...s} />
+							))}
+						</div>
+					</div>
+				</dialog>
+			))
+		}
+
+		<script>
+			const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+			for (const opener of document.querySelectorAll<HTMLElement>(
+				"[data-opens]",
+			)) {
+				const dialog = document.getElementById(
+					opener.dataset.opens!,
+				) as HTMLDialogElement;
+				const area = dialog.querySelector(".viewer-scroll")!;
+				const video = dialog.querySelector("video");
+				const toggle = dialog.querySelector(".scenes-toggle");
+				// A refused play() leaves the still and the play button in place.
+				const play = () => video?.play().catch(() => {});
+
+				opener.addEventListener("click", () => {
+					dialog.showModal();
+					area.scrollTop = 0;
+					if (!calm.matches) play();
+				});
+				dialog.addEventListener("close", () => {
+					video?.pause();
+					opener.focus({ preventScroll: true });
+				});
+				dialog
+					.querySelector(".viewer-close")!
+					.addEventListener("click", () => dialog.close());
+
+				// Close only when the press also began outside, so dragging the
+				// scrollbar past the edge keeps the pop-up open.
+				let pressed: EventTarget | null = null;
+				dialog.addEventListener("pointerdown", (e) => (pressed = e.target));
+				dialog.addEventListener("click", (e) => {
+					if (e.target === dialog && pressed === dialog) dialog.close();
+				});
+
+				if (!video || !toggle) continue;
+				toggle.addEventListener("click", () =>
+					video.paused ? play() : video.pause(),
+				);
+				const label = () =>
+					(toggle.textContent = video.paused
+						? "Play recording"
+						: "Pause recording");
+				video.addEventListener("play", label);
+				video.addEventListener("pause", label);
+			}
+		</script>
 
 		<style>
 			:root {
@@ -662,6 +797,31 @@ const { caseStudy, projects, automations } = work;
 				padding: 10px 0;
 				margin-top: auto;
 			}
+			.project {
+				position: relative;
+			}
+			.open-page {
+				border: 0;
+				background: none;
+				font: inherit;
+				font-weight: 600;
+				text-align: left;
+				cursor: pointer;
+			}
+			/* the button covers the card, so the whole card opens the pop-up */
+			.open-page::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: 10px;
+			}
+			.open-page:focus-visible {
+				outline: none;
+			}
+			.open-page:focus-visible::after {
+				outline: 2px solid var(--sky);
+				outline-offset: 3px;
+			}
 			.automation {
 				gap: 10px;
 			}
@@ -824,6 +984,132 @@ const { caseStudy, projects, automations } = work;
 			.foot-links a {
 				font-weight: 600;
 				padding: 12px 0;
+			}
+
+			/* Concept page pop-up */
+			:global(html:has(dialog[open])) {
+				overflow: hidden;
+				scrollbar-gutter: stable;
+			}
+			.viewer {
+				width: min(1000px, 100vw - 48px);
+				height: min(900px, 100dvh - 48px);
+				max-width: none;
+				max-height: none;
+				padding: 0;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				overflow: hidden;
+				background: var(--surface);
+				color: var(--text);
+			}
+			.viewer::backdrop {
+				background: rgb(4 9 20 / 0.8);
+			}
+			.viewer-frame {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+			}
+			.viewer-bar {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 8px 8px 8px 20px;
+				border-bottom: 1px solid var(--line);
+			}
+			.viewer-dots {
+				width: 10px;
+				height: 10px;
+				margin-right: 32px;
+				border-radius: 50%;
+				background: var(--line);
+				box-shadow:
+					16px 0 var(--line),
+					32px 0 var(--line);
+			}
+			.viewer-name {
+				flex: 1;
+				min-width: 0;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 4px 12px;
+			}
+			.viewer-name h2 {
+				font-size: 17px;
+				font-weight: 600;
+				line-height: 1.3;
+			}
+			.viewer-name .pill {
+				align-self: center;
+				line-height: 1.3;
+			}
+			.viewer-close {
+				flex: none;
+				width: 44px;
+				height: 44px;
+				display: grid;
+				place-items: center;
+				border: 0;
+				border-radius: 8px;
+				background: none;
+				color: var(--text);
+				cursor: pointer;
+			}
+			.viewer-close:hover {
+				background: var(--line);
+			}
+			.viewer-scroll {
+				flex: 1;
+				min-height: 0;
+				overflow: hidden auto;
+				overscroll-behavior: contain;
+			}
+			.viewer :focus-visible {
+				outline: 2px solid var(--sky);
+				outline-offset: -2px;
+			}
+			.scenes {
+				display: grid;
+			}
+			/* :global reaches the picture, which Shot.astro renders */
+			.scenes > :global(*) {
+				grid-area: 1 / 1;
+			}
+			.scenes video {
+				width: 100%;
+				height: 100%;
+			}
+			.scenes-toggle {
+				/* sticks to the visible bottom edge when the recording is taller */
+				position: sticky;
+				bottom: 16px;
+				align-self: end;
+				justify-self: end;
+				margin: 16px;
+				min-height: 44px;
+				padding: 0 18px;
+				border: 1px solid var(--muted);
+				border-radius: 999px;
+				background: var(--ink);
+				color: var(--text);
+				font: inherit;
+				font-size: 15px;
+				font-weight: 600;
+				cursor: pointer;
+			}
+			@media (max-width: 700px) {
+				.viewer {
+					width: calc(100vw - 16px);
+					height: calc(100dvh - 16px);
+				}
+				.viewer-bar {
+					padding-left: 14px;
+				}
+				.viewer-dots {
+					display: none;
+				}
 			}
 
 			/* Motion */

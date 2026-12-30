@@ -66,7 +66,9 @@ export const work = {
 		img: "/img/projects/evalics-website.png",
 		alt: "Evalics website homepage",
 	},
-	// Optional per project: img with alt, link { label, url }.
+	// Optional per project: img with alt, link { label, url }, or page.
+	// page opens a pop-up. Its files live in /img/concepts, each with a
+	// "-phone" version. Sizes are [width, height] in pixels.
 	projects: [
 		{
 			label: "Concept · 2026",
@@ -74,6 +76,22 @@ export const work = {
 			desc: "A website idea for an aircon shop. A room size guide helps buyers choose a unit and writes their Messenger enquiry, next to a side-by-side brand comparison.",
 			img: "/img/projects/aircon-room-size-guide.webp",
 			alt: "Room size guide that matches a room's floor area to an aircon size",
+			page: {
+				shots: [
+					{
+						file: "aircon-1",
+						size: [2000, 7878],
+						phoneSize: [780, 12008],
+						alt: "Top half of the page. A form takes the room's length and width and suggests an aircon size, here 1 HP for 12 square metres. Below are the full size guide, four aircons to pick from and a side by side comparison of two brands.",
+					},
+					{
+						file: "aircon-2",
+						size: [2000, 5224],
+						phoneSize: [780, 7266],
+						alt: "Bottom half of the page. A box for a known model code, help with installation, delivery and payment, what an installed price includes, a Messenger enquiry written from the buyer's answers, and common questions.",
+					},
+				],
+			},
 		},
 		{
 			label: "Concept · 2026",
@@ -81,6 +99,22 @@ export const work = {
 			desc: "A website idea for a salon and spa. Pick a service, then see which branch and floor to ask. Built in a standard version and a scroll-animated one.",
 			img: "/img/projects/salon-home.webp",
 			alt: "Dark salon homepage with a manicured hand and the headline One hand. Every look.",
+			page: {
+				scenes: {
+					file: "salon-scenes",
+					size: [1500, 1050],
+					phoneSize: [780, 1440],
+					alt: "Silent recording of the page being scrolled. One hand changes through five nail colours, then a close-up of lashes and one of wavy brown hair, each with its list of services.",
+				},
+				shots: [
+					{
+						file: "salon-1",
+						size: [2000, 3430],
+						phoneSize: [780, 3076],
+						alt: "Rest of the page. Two sample branches with their floors, then a sentence to fill in: I would like volume lash extensions at Branch A. The answer says second floor, beauty services desk.",
+					},
+				],
+			},
 		},
 		{
 			label: "Own product · 2026",

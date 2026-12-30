@@ -1,0 +1,30 @@
+---
+// One capture in the concept pop-up. Lazy images inside a closed dialog are
+// never requested, so nothing here downloads until the pop-up opens.
+const { file, size, phoneSize, alt } = Astro.props;
+---
+
+<picture>
+	<source
+		media="(max-width: 700px)"
+		srcset={`/img/concepts/${file}-phone.webp`}
+		width={phoneSize[0]}
+		height={phoneSize[1]}
+	/>
+	<img
+		src={`/img/concepts/${file}.webp`}
+		width={size[0]}
+		height={size[1]}
+		{alt}
+		loading="lazy"
+		decoding="async"
+	/>
+</picture>
+
+<style>
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>
