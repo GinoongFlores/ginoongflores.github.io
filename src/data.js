@@ -79,8 +79,8 @@ export const work = {
 			label: "Concept · 2026",
 			title: "Salon and spa website",
 			desc: "A website idea for a salon and spa. Pick a service, then see which branch and floor to ask. Built in a standard version and a scroll-animated one.",
-			img: "/img/projects/salon-service-picker.webp",
-			alt: "Service picker with volume lash extensions selected, showing the second floor as where to go",
+			img: "/img/projects/salon-home.webp",
+			alt: "Dark salon homepage with a manicured hand and the headline One hand. Every look.",
 		},
 		{
 			label: "Own product · 2026",
