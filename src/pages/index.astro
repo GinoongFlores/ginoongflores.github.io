@@ -117,7 +117,10 @@ const phone = "(max-width: 700px)"; // same breakpoint as the pop-up styles
 
 			<div class="ticker-band">
 				<div class="mono ticker">
+					{/* four copies, moved by one, so wide screens never show a gap */}
 					<p>{ticker}</p>
+					<p aria-hidden="true">{ticker}</p>
+					<p aria-hidden="true">{ticker}</p>
 					<p aria-hidden="true">{ticker}</p>
 				</div>
 			</div>
@@ -1121,7 +1124,7 @@ const phone = "(max-width: 700px)"; // same breakpoint as the pop-up styles
 			}
 			@keyframes ticker {
 				to {
-					transform: translateX(-50%);
+					transform: translateX(-25%);
 				}
 			}
 			@keyframes pulse {
